@@ -1,0 +1,96 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SunuAudio Design System - Inspired by Senegalese flag colors */
+
+@layer base {
+  :root {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 6%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 142 69% 58%;
+    --primary-foreground: 222 47% 4%;
+
+    --secondary: 45 93% 58%;
+    --secondary-foreground: 222 47% 4%;
+
+    --accent: 0 65% 51%;
+    --accent-foreground: 210 40% 98%;
+
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 32% 17%;
+    --input: 217 32% 17%;
+    --ring: 142 69% 58%;
+
+    --radius: 0.75rem;
+
+    /* SunuAudio custom colors */
+    --sunu-green: 142 69% 58%;
+    --sunu-yellow: 45 93% 58%;
+    --sunu-red: 0 65% 51%;
+    --sunu-dark: 222 47% 4%;
+    --sunu-gray: 217 32% 17%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(222 47% 6%) 100%);
+    min-height: 100vh;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .sunu-gradient {
+    background: linear-gradient(135deg, 
+      hsl(var(--sunu-green)) 0%, 
+      hsl(var(--sunu-yellow)) 50%, 
+      hsl(var(--sunu-red)) 100%);
+  }
+  
+  .sunu-gradient-subtle {
+    background: linear-gradient(135deg, 
+      hsl(var(--sunu-green) / 0.1) 0%, 
+      hsl(var(--sunu-yellow) / 0.1) 50%, 
+      hsl(var(--sunu-red) / 0.1) 100%);
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+
+  .hover-scale {
+    @apply transition-transform duration-300 hover:scale-105;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+}
